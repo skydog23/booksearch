@@ -82,5 +82,11 @@
     "query": "\"einen Menschen\" AND \"viele Welten\" AND Tod",
     "annotation": "",
     "timestamp": "2026-10-08T02:31:55.091Z"
+  },
+  {
+    "id": "11_179053732784",
+    "query": "\u00e4ther* AND weniger AND nicht*",
+    "annotation": "",
+    "timestamp": "2026-09-27T19:28:47.831Z"
   }
 ]

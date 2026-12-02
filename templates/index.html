@@ -443,6 +443,7 @@
                                 </div>
                                 <div id="openVolumeError" class="hidden text-xs text-red-500 mt-1"></div>
                             </form>
+                            <button type="button" id="aboutBtn" class="menu-item border-t border-gray-200">About booksearch ...</button>
                         </div>
                     </div>
                 </div>
@@ -497,6 +498,48 @@
             </div>
             <div id="favoritesList" class="space-y-2 max-h-[60vh] overflow-y-auto">
                 <!-- Favorites will be populated here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- About Modal -->
+    <div id="aboutModal" class="modal-overlay">
+        <div class="modal-content">
+            <div class="flex justify-between items-center mb-4">
+                <h2 class="text-xl font-bold text-gray-800">About booksearch</h2>
+                <button class="text-gray-500 hover:text-gray-700" title="Close" onclick="closeAboutModal()">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24"
+                        stroke="currentColor">
+                        <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2"
+                            d="M6 18L18 6M6 6l12 12" />
+                    </svg>
+                </button>
+            </div>
+            <div class="text-sm text-gray-700 space-y-2">
+                <p>A web application for searching and viewing PDF books. Features include:</p>
+                <ul class="list-disc pl-5 space-y-1">
+                    <li>Full-text search across multiple PDF books</li>
+                        <ul class="list-disc pl-5">
+                            <li>Boolean search operators (AND, OR, NOT)</li>
+                            <li>Exact phrase matching with quotes</li>
+                            <li>Nested parentheses</li>
+                            <li>Searches can be saved and restored</li>
+                        </ul>
+                    <li>Left panel displays search results</li>
+                    <ul class="list-disc pl-5">
+                        <li>Results grouped by book with page numbers</li>
+                        <li>Search result snippets showing matched text context</li>
+                    </ul>
+                    <li>Built-in PDF viewer in right panel  with advanced features:
+                        <ul class="list-disc pl-5">
+                            <li>Page navigation</li>
+                            <li>Zoom and rotate controls</li>
+                            <li>Text search within PDFs</li>
+                            <li>Thumbnail view</li>
+                            <li>Document outline</li>
+                        </ul>
+                    </li>
+                </ul>
             </div>
         </div>
     </div>
@@ -1064,6 +1107,7 @@
         // Favorites Logic
         const favoritesModal = document.getElementById('favoritesModal');
         const saveModal = document.getElementById('saveModal');
+        const aboutModal = document.getElementById('aboutModal');
         const favoritesList = document.getElementById('favoritesList');
         const saveQueryInput = document.getElementById('saveQueryInput');
         const saveAnnotationInput = document.getElementById('saveAnnotationInput');
@@ -1081,6 +1125,10 @@
         document.getElementById('saveSearchBtn').addEventListener('click', () => {
             closeSearchMenu();
             openSaveModal();
+        });
+        document.getElementById('aboutBtn').addEventListener('click', () => {
+            closeSearchMenu();
+            openAboutModal();
         });
         document.getElementById('indexButton').addEventListener('click', () => {
             closeSearchMenu();
@@ -1133,8 +1181,17 @@
         window.addEventListener('click', (e) => {
             if (e.target === favoritesModal) closeFavoritesModal();
             if (e.target === saveModal) closeSaveModal();
+            if (e.target === aboutModal) closeAboutModal();
             closeSearchMenu();
         });
+
+        function openAboutModal() {
+            aboutModal.classList.add('active');
+        }
+
+        function closeAboutModal() {
+            aboutModal.classList.remove('active');
+        }
 
         function openFavoritesModal() {
             favoritesModal.classList.add('active');
